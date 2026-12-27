@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { Calendar, Clock, DollarSign, Download, Trash2, Plus, User, Copy, Upload, Save } from 'lucide-react'
 import { TimeCardEntry } from './types'
+import TimeInput from './TimeInput'
 
 // LocalStorageから初期データを読み込む
 const loadInitialEntries = (): TimeCardEntry[] => {
@@ -337,31 +338,29 @@ function App() {
 
               {/* 開始時間 */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="startTime" className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
                   <Clock className="w-5 h-5" />
                   開始時間
                 </label>
-                <input
-                  type="time"
+                <TimeInput
+                  id="startTime"
                   value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
+                  onChange={setStartTime}
                   className="w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
-                  required
                 />
               </div>
 
               {/* 終了時間 */}
               <div>
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor="endTime" className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
                   <Clock className="w-5 h-5" />
                   終了時間
                 </label>
-                <input
-                  type="time"
+                <TimeInput
+                  id="endTime"
                   value={endTime}
-                  onChange={(e) => setEndTime(e.target.value)}
+                  onChange={setEndTime}
                   className="w-full px-4 py-3 text-lg border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
-                  required
                 />
               </div>
 
